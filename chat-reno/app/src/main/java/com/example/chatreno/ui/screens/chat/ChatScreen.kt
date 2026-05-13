@@ -18,23 +18,29 @@ import androidx.compose.runtime.*
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.chatreno.data.model.Message
+import com.example.chatreno.ui.components.MessageBubble
 
 @Composable
 fun ChatScreen(
     username: String
 ) {
-
-    var message by remember {
+    var messageText by remember {
         mutableStateOf("")
     }
-
     val messages = remember {
         mutableStateListOf(
-            "Hola",
-            "Bienvenido al chat"
+
+            Message(
+                text = "Hola",
+                sender = "Sistema"
+            ),
+            Message(
+                text = "Bienvenido al chat",
+                sender = "Sistema"
+            )
         )
     }
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -53,45 +59,39 @@ fun ChatScreen(
 
             items(messages) { currentMessage ->
 
-                Text(
-                    text = currentMessage,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                MessageBubble(
+                    message = currentMessage,
+                    currentUser = username
                 )
             }
         }
-
         Row(
             modifier = Modifier.fillMaxWidth(),
-
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-
             OutlinedTextField(
-                value = message,
-
+                value = messageText,
                 onValueChange = {
-                    message = it
+                    messageText = it
                 },
-
                 modifier = Modifier.weight(1f),
-
                 label = {
                     Text(text = "Mensaje")
                 }
             )
-
             Button(
                 onClick = {
-
-                    if (message.isNotBlank()) {
-
-                        messages.add(message)
-
-                        message = ""
+                    if (messageText.isNotBlank()) {
+                        messages.add(
+                            Message(
+                                text = messageText,
+                                sender = username
+                            )
+                        )
+                        messageText = ""
                     }
                 }
             ) {
-
                 Text(text = "Enviar")
             }
         }
