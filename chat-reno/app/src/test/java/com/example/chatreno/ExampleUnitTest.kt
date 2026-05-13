@@ -1,4 +1,4 @@
-package com.example.chatReno
+package com.example.chatreno
 
 import org.junit.Test
 
