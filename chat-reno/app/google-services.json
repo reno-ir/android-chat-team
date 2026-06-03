@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "145147971892",
+    "project_id": "android-chat-team",
+    "storage_bucket": "android-chat-team.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145147971892:android:4146c94d9a018d5765fd61",
+        "android_client_info": {
+          "package_name": "com.example.chatreno"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZmgGuGRFmS6yIyalu6w4maTwFaCz-qKk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
